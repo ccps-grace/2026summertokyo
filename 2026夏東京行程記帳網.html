@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌻 2026夏・鎌倉箱根橫濱 10日深度夏日之旅</title>
+    <!-- Google Fonts: Zen Maru Gothic for Cute Japanese Style -->
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #faf6f0;
+            --card-bg: #ffffff;
+            --primary-summer: #ff8fa3;
+            --mint-green: #d8f3dc;
+            --leaf-green: #52b788;
+            --sky-blue: #e0f2fe;
+            --sun-yellow: #fff3bf;
+            --sunflower-orange: #f7a072;
+            --text-color: #4a3b32;
+            --light-text: #8c7a6b;
+            --border-color: #f0e6df;
+            --shadow: 0 4px 12px rgba(140, 122, 107, 0.08);
+            --radius: 18px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Zen Maru Gothic', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding-bottom: 100px;
+            max-width: 480px;
+            margin: 0 auto;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+            min-height: 100vh;
+        }
+
+        /* Header Styling */
+        header {
+            background: linear-gradient(135deg, #ffcad4 0%, #b5e2fa 100%);
+            padding: 22px 16px 18px;
+            border-radius: 0 0 24px 24px;
+            text-align: center;
+            color: #3d2621;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 1.2rem;
+            font-weight: 900;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        header p {
+            font-size: 0.8rem;
+            opacity: 0.88;
+            font-weight: 500;
+        }
+
+        .summer-decor {
+            font-size: 1.1rem;
+        }
+
+        /* Day Navigation Tabs */
+        .day-nav {
+            display: flex;
+            overflow-x: auto;
+            padding: 14px 12px 8px;
+            gap: 6px;
+            scrollbar-width: none;
+            background: var(--bg-color);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .day-nav::-webkit-scrollbar { display: none; }
+
+        .day-btn {
+            flex: 0 0 auto;
+            padding: 8px 12px;
+            background: #f0e6df;
+            border: 2px solid transparent;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .day-btn.active {
+            background: #0284c7;
+            color: white;
+            box-shadow: 0 3px 10px rgba(2, 132, 199, 0.35);
+            transform: translateY(-1px);
+        }
+
+        .day-btn.card-tab.active {
+            background: #ff758f;
+            color: white;
+            box-shadow: 0 3px 10px rgba(255, 117, 143, 0.35);
+        }
+
+        .day-btn.ledger-tab.active {
+            background: #52b788;
+            color: white;
+            box-shadow: 0 3px 10px rgba(82, 183, 136, 0.35);
+        }
+
+        .day-btn.coupon-tab.active {
+            background: #f7a072;
+            color: white;
+            box-shadow: 0 3px 10px rgba(247, 160, 114, 0.35);
+        }
+
+        .day-btn.packing-tab.active {
+            background: #8b5cf6;
+            color: white;
+            box-shadow: 0 3px 10px rgba(139, 92, 246, 0.35);
+        }
+
+        /* Content Container */
+        .container {
+            padding: 12px 16px;
+        }
+
+        /* Info Card (Hotel & Weather) */
+        .info-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 14px 16px;
+            margin-bottom: 14px;
+            border: 2px solid #e0f2fe;
+            box-shadow: var(--shadow);
+        }
+
+        .hotel-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #0369a1;
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed #bae6fd;
+        }
+
+        .weather-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            color: var(--light-text);
+        }
+
+        .weather-info {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 700;
+            color: var(--text-color);
+        }
+
+        /* Section Title & Add Button */
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 18px 0 10px;
+        }
+
+        .section-title {
+            font-size: 0.98rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #4a3b32;
+        }
+
+        .btn-add-spot {
+            background: #52b788;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 14px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(82, 183, 136, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .btn-export-csv {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 14px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Timeline Items */
+        .timeline-item {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 14px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .spot-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 6px;
+        }
+
+        .time-badge {
+            display: inline-block;
+            background: var(--sun-yellow);
+            color: #856404;
+            font-size: 0.75rem;
+            font-weight: 900;
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+
+        .seat-tag {
+            background: #e0e7ff;
+            color: #3730a3;
+            font-size: 0.72rem;
+            font-weight: 900;
+            padding: 2px 8px;
+            border-radius: 8px;
+            margin-left: 6px;
+        }
+
+        .btn-del-spot {
+            background: #ffe3e3;
+            color: #e63946;
+            border: none;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .spot-title {
+            font-size: 0.95rem;
+            font-weight: 900;
+            color: var(--text-color);
+            margin-bottom: 4px;
+        }
+
+        .spot-desc {
+            font-size: 0.82rem;
+            color: var(--light-text);
+            line-height: 1.45;
+            margin-bottom: 10px;
+        }
+
+        .spot-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .map-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: var(--sky-blue);
+            color: #0284c7;
+            text-decoration: none;
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 14px;
+        }
+
+        /* Expense Tracker Section */
+        .expense-card {
+            background: #fffdfa;
+            border-radius: var(--radius);
+            padding: 16px;
+            margin-top: 22px;
+            border: 2px solid #f3e8de;
+            box-shadow: var(--shadow);
+        }
+
+        .expense-form {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 6px;
+        }
+
+        input, select {
+            padding: 8px 10px;
+            border: 1px solid #e2d7cd;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            outline: none;
+        }
+
+        input[type="text"] { flex: 2; }
+        input[type="number"] { flex: 1; }
+        select { flex: 1; background: white; }
+
+        .add-btn {
+            background: #ff758f;
+            color: white;
+            border: none;
+            padding: 9px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .expense-list {
+            list-style: none;
+            margin-bottom: 10px;
+        }
+
+        .expense-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 7px 0;
+            border-bottom: 1px dashed #efe6dd;
+            font-size: 0.82rem;
+        }
+
+        .payer-badge {
+            display: inline-block;
+            padding: 1px 6px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 900;
+            margin-right: 4px;
+        }
+        .payer-badge.g { background: #d8f3dc; color: #1b4332; }
+        .payer-badge.j { background: #ffe3e3; color: #9d0208; }
+
+        .del-btn {
+            background: none;
+            border: none;
+            color: #ef4444;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 0 4px;
+            font-size: 0.9rem;
+        }
+
+        .summary-box {
+            background: var(--mint-green);
+            padding: 10px 12px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 0.88rem;
+            color: #1b4332;
+        }
+
+        /* Credit Card Perks Section */
+        .card-perks-container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .cc-card {
+            background: #ffffff;
+            border-radius: var(--radius);
+            padding: 16px;
+            border: 2px solid #ffd6a5;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cc-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 6px; height: 100%;
+            background: #ff9f1c;
+        }
+
+        .cc-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+
+        .cc-title {
+            font-size: 0.95rem;
+            font-weight: 900;
+            color: #2b2d42;
+        }
+
+        .cc-tag {
+            background: #ffedd8;
+            color: #d97706;
+            font-size: 0.7rem;
+            font-weight: 900;
+            padding: 2px 8px;
+            border-radius: 8px;
+        }
+
+        .cc-rate {
+            font-size: 1.05rem;
+            font-weight: 900;
+            color: #e63946;
+            margin-bottom: 8px;
+        }
+
+        .cc-details {
+            font-size: 0.8rem;
+            color: #4a5568;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .cc-details li {
+            margin-left: 16px;
+            margin-bottom: 4px;
+        }
+
+        .cc-tracker-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 10px 12px;
+            margin-top: 8px;
+        }
+
+        .cc-input-row {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+
+        .cc-input-row label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #475569;
+        }
+
+        .cc-input-inputs {
+            display: flex;
+            gap: 4px;
+        }
+
+        .progress-bar-bg {
+            background: #e2e8f0;
+            height: 10px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 6px;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: #3b82f6;
+            width: 0%;
+            transition: width 0.3s, background 0.3s;
+        }
+
+        .progress-bar-fill.maxed {
+            background: #ef4444;
+        }
+
+        .cc-status-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #64748b;
+        }
+
+        .cc-switch-alert {
+            margin-top: 6px;
+            padding: 6px 8px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            color: #dc2626;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: none;
+        }
+
+        /* Ledger Table View */
+        .ledger-summary-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .ledger-stat-card {
+            background: white;
+            border-radius: 14px;
+            padding: 10px 8px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+        }
+
+        .ledger-stat-title {
+            font-size: 0.72rem;
+            color: var(--light-text);
+            margin-bottom: 2px;
+            font-weight: 700;
+        }
+
+        .ledger-stat-val {
+            font-size: 0.95rem;
+            font-weight: 900;
+            color: #2b2d42;
+        }
+
+        .ledger-table-box {
+            background: white;
+            border-radius: var(--radius);
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            overflow-x: auto;
+        }
+
+        .ledger-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+        }
+
+        .ledger-table th {
+            background: #f1f5f9;
+            padding: 8px 6px;
+            text-align: left;
+            color: #475569;
+            font-weight: 700;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .ledger-table td {
+            padding: 8px 6px;
+            border-bottom: 1px dashed #f1f5f9;
+            vertical-align: middle;
+        }
+
+        /* Coupon Section Styles */
+        .coupon-container {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .coupon-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 16px;
+            border: 2px solid #ffe3e3;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            position: relative;
+            transition: transform 0.2s;
+        }
+
+        .coupon-card:active {
+            transform: scale(0.98);
+        }
+
+        .coupon-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .coupon-shop-name {
+            font-size: 1.02rem;
+            font-weight: 900;
+            color: #9d0208;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .coupon-badge {
+            background: #ff758f;
+            color: white;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+
+        .coupon-desc {
+            font-size: 0.82rem;
+            color: var(--light-text);
+            line-height: 1.4;
+        }
+
+        .coupon-link-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: linear-gradient(135deg, #ff758f 0%, #ff477e 100%);
+            color: white;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 10px;
+            border-radius: 12px;
+            box-shadow: 0 3px 8px rgba(255, 71, 126, 0.3);
+            margin-top: 4px;
+        }
+
+        /* Packing List Section Styles */
+        .packing-container {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .packing-progress-card {
+            background: #ffffff;
+            border-radius: var(--radius);
+            padding: 14px 16px;
+            border: 2px solid #ddd6fe;
+            box-shadow: var(--shadow);
+        }
+
+        .packing-progress-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.88rem;
+            font-weight: 900;
+            color: #6d28d9;
+            margin-bottom: 8px;
+        }
+
+        .packing-cat-card {
+            background: #ffffff;
+            border-radius: var(--radius);
+            padding: 14px 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+        }
+
+        .packing-cat-title {
+            font-size: 0.92rem;
+            font-weight: 900;
+            color: #3d2621;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px dashed #efe6dd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-add-packing-item {
+            background: #8b5cf6;
+            color: white;
+            border: none;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .packing-item-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .packing-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            padding: 4px 0;
+            border-bottom: 1px #f8fafc solid;
+        }
+
+        .packing-item-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .packing-item-left input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #8b5cf6;
+            cursor: pointer;
+        }
+
+        .packing-item-text {
+            color: var(--text-color);
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .packing-item-text.checked {
+            text-decoration: line-through;
+            color: #94a3b8;
+        }
+
+        /* Modal Styling for Adding Spot / Packing */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            padding: 16px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: white;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 400px;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            animation: popIn 0.2s ease-out;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-title {
+            font-size: 1rem;
+            font-weight: 900;
+            color: var(--text-color);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .modal-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .modal-form label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--light-text);
+        }
+
+        .modal-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .btn-cancel {
+            background: #e2e8f0;
+            color: #4a5568;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-submit {
+            background: #52b788;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* Reset Button */
+        .reset-box {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .btn-reset {
+            background: none;
+            border: 1px dashed #cbd5e1;
+            color: #94a3b8;
+            font-size: 0.75rem;
+            padding: 6px 12px;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        /* Fixed Bottom Bar for Total Spent */
+        .bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            max-width: 480px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-top: 2px solid #f0e6df;
+            padding: 10px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.06);
+            z-index: 100;
+        }
+
+        .total-title {
+            font-size: 0.78rem;
+            color: var(--light-text);
+        }
+
+        .total-amount {
+            font-size: 1.15rem;
+            font-weight: 900;
+            color: #d90429;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header with Summer Wind Icons -->
+    <header>
+        <h1>
+            <span class="summer-decor">🌻</span>
+            2026夏・東京深度旅遊手冊
+            <span class="summer-decor">🍉</span>
+        </h1>
+        <p>🌊 鎌倉・箱根・橫濱 10天9夜手持行程與記帳 🍧</p>
+    </header>
+
+    <!-- Day & Feature Navigation Tabs -->
+    <div class="day-nav" id="dayNav"></div>
+
+    <!-- Main Content Container -->
+    <div class="container" id="mainContainer">
+        <!-- Hotel & Weather Card -->
+        <div class="info-card" id="infoCard">
+            <div class="hotel-box" id="hotelBox">
+                <span>🏨 住宿：載入中...</span>
+            </div>
+            <div class="weather-box">
+                <span>📍 當地即時氣溫：</span>
+                <span class="weather-info" id="weatherInfo">🌤️ 讀取中...</span>
+            </div>
+        </div>
+
+        <!-- Dynamic Content Section -->
+        <div id="contentArea"></div>
+
+        <!-- Expense Tracker Section -->
+        <div class="expense-card" id="expenseSection">
+            <div class="section-title" style="margin-top:0;">💸 今日記帳 (自動換算台幣)</div>
+            <div class="expense-form">
+                <input type="text" id="expName" placeholder="項目 (如: 吻仔魚丼/伴手禮)">
+                <div class="input-group">
+                    <input type="number" id="expAmount" placeholder="金額">
+                    <select id="expCurr">
+                        <option value="JPY">日幣 JPY</option>
+                        <option value="TWD">台幣 TWD</option>
+                    </select>
+                    <select id="expPayer" style="flex:0.8;">
+                        <option value="G">付費人: G</option>
+                        <option value="J">付費人: J</option>
+                    </select>
+                </div>
+                <button class="add-btn" onclick="addExpense()">➕ 新增花費記錄</button>
+            </div>
+            <ul class="expense-list" id="expenseList"></ul>
+            <div class="summary-box">
+                <span>今日消費小計：</span>
+                <span id="dailyTotal">NT$ 0</span>
+            </div>
+        </div>
+
+        <!-- Reset Button -->
+        <div class="reset-box" id="resetBox">
+            <button class="btn-reset" onclick="resetDefaultData()">↺ 重置行程內容為預設狀態</button>
+        </div>
+    </div>
+
+    <!-- Sticky Bottom Bar -->
+    <div class="bottom-bar">
+        <div>
+            <div class="total-title">10 天累積總花費結算</div>
+            <div style="font-size:0.68rem; color:#888;">匯率設定 JPY 1 : TWD 0.21</div>
+        </div>
+        <div class="total-amount" id="grandTotal">NT$ 0</div>
+    </div>
+
+    <!-- Modal for Adding New Itinerary Spot -->
+    <div class="modal-overlay" id="addSpotModal">
+        <div class="modal-box">
+            <div class="modal-title">🌻 新增行程地點</div>
+            <div class="modal-form">
+                <div>
+                    <label>時間段 (例：14:00 - 15:30)</label>
+                    <input type="text" id="newSpotTime" placeholder="時間" style="width:100%;">
+                </div>
+                <div>
+                    <label>景點 / 店家名稱</label>
+                    <input type="text" id="newSpotTitle" placeholder="如：小田原城址公園" style="width:100%;">
+                </div>
+                <div>
+                    <label>詳細說明 / 備註</label>
+                    <input type="text" id="newSpotDesc" placeholder="如：天守閣參觀與足湯體驗" style="width:100%;">
+                </div>
+                <div class="modal-buttons">
+                    <button class="btn-cancel" onclick="closeAddSpotModal()">取消</button>
+                    <button class="btn-submit" onclick="submitNewSpot()">儲存新增</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Adding New Packing Item -->
+    <div class="modal-overlay" id="addPackingModal">
+        <div class="modal-box">
+            <div class="modal-title">🧳 新增行李準備項目</div>
+            <div class="modal-form">
+                <input type="hidden" id="packingCatIndex">
+                <div>
+                    <label>物品名稱</label>
+                    <input type="text" id="newPackingName" placeholder="如：防曬袖套 / 萬用轉接頭" style="width:100%;">
+                </div>
+                <div class="modal-buttons">
+                    <button class="btn-cancel" onclick="closeAddPackingModal()">取消</button>
+                    <button class="btn-submit" style="background:#8b5cf6;" onclick="submitNewPackingItem()">儲存新增</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Default 10 Days Itinerary Data ---
+        const defaultItineraryData = [
+            {
+                day: 1, date: "7/23 (四)", title: "抵達古都，潮牌機能首購與蘇菲亞羅蘭之夜",
+                hotel: "鎌倉大都會酒店 (Hotel Metropolitan Kamakura)",
+                location: "Kamakura", lat: 35.3192, lon: 139.5467,
+                spots: [
+                    { id: 101, time: "07:55 - 12:25", title: "長榮航空 BR184 班機 (TPE T2 ➔ NRT T1)", desc: "由桃園機場第二航廈 (T2) 搭乘 BR184 飛抵成田第一航廈 (座位：25B、25C)。", seat: "座位: 25B, 25C" },
+                    { id: 102, time: "13:45 - 14:15", title: "購買 JR 特急 N'EX 車票", desc: "至 B1 JR 東日本服務中心購買票券。" },
+                    { id: 103, time: "14:30 - 16:30", title: "搭乘 N'EX 抵達鎌倉站", desc: "大船站轉乘 JR 橫須賀線抵達鎌倉站東口。" },
+                    { id: 104, time: "16:45", title: "鎌倉大都會酒店 Check-in", desc: "東口步行 2 分鐘，辦理入住寄行李。" },
+                    { id: 105, time: "17:00 - 18:30", title: "鎌倉周邊潮牌購物", desc: "THE NORTH FACE 紫標、MUJI 無印良品、Patagonia 鎌倉。" },
+                    { id: 106, time: "18:45 - 20:30", title: "Sophia Loren Restaurant Kamakura", desc: "晚餐享用頂級手工柴燒披薩。" }
+                ]
+            },
+            {
+                day: 2, date: "7/24 (五)", title: "江之島深度漫遊、韓劇朝聖與海景義式",
+                hotel: "鎌倉大都會酒店 (Hotel Metropolitan Kamakura)",
+                location: "Kamakura", lat: 35.3192, lon: 139.5467,
+                spots: [
+                    { id: 201, time: "08:30 - 09:30", title: "GARDEN HOUSE Kamakura 早餐", desc: "享用在地精緻晨光餐點。" },
+                    { id: 202, time: "10:30 - 11:30", title: "鎌倉高校前平交道", desc: "搭乘江之電打卡《灌籃高手》經典順光場景。" },
+                    { id: 203, time: "11:45 - 13:00", title: "とびっちょ 江之島本店", desc: "午餐享用新鮮生熟雙拼吻仔魚丼。" },
+                    { id: 204, time: "13:15 - 15:30", title: "江之島神社 & Sea Candle 展望燈塔", desc: "搭乘 Escar 電扶梯參拜，至岩屋洞窟避暑、富士見亭享用刨冰。" },
+                    { id: 205, time: "15:45 - 16:45", title: "TENZAN LAB. 天山LAB 江之島", desc: "韓劇朝聖下午茶，享用手沖咖啡與布丁。" },
+                    { id: 206, time: "17:00 - 18:00", title: "片瀨漁港西棧道", desc: "漫步夕陽長棧道，遠眺湘南落日與富士山。" },
+                    { id: 207, time: "18:15 - 19:45", title: "iL CHIANTI BEACHE 晚餐", desc: "海景義式餐廳，遠眺點燈的 Sea Candle 夜景。" }
+                ]
+            },
+            {
+                day: 3, date: "7/25 (六)", title: "長谷古剎、海景午茶與極致松露拉麵",
+                hotel: "鎌倉大都會酒店 (Hotel Metropolitan Kamakura)",
+                location: "Kamakura", lat: 35.3192, lon: 139.5467,
+                spots: [
+                    { id: 301, time: "09:00 - 10:00", title: "朝食屋 COBAKABA 早餐", desc: "日式傳統朝食：生雞蛋拌飯與烤魚定食。" },
+                    { id: 302, time: "10:30 - 11:45", title: "長谷寺與見晴台", desc: "欣賞枯山水庭園與由比濱海景。" },
+                    { id: 303, time: "12:00 - 13:45", title: "高德院大佛 & 御靈神社", desc: "參拜大佛，至極樂寺站復古朝聖。" },
+                    { id: 304, time: "14:00 - 15:30", title: "Amalfi Della Sera 午餐", desc: "七里之濱懸崖上的海景義式薄餅。" },
+                    { id: 305, time: "16:00 - 17:00", title: "稻村崎公園", desc: "海濱草地欣賞日落夕陽。" },
+                    { id: 306, time: "17:30 - 18:45", title: "銀座篝 (Kagari) 鎌倉店 晚餐", desc: "米其林級濃郁雞白湯松露拉麵。" },
+                    { id: 307, time: "19:00 - 20:00", title: "鶴岡八幡宮", desc: "夜訪古社，避開日間參拜人潮。" }
+                ]
+            },
+            {
+                day: 4, date: "7/26 (日)", title: "晨光竹林、攜李移防與頂級江戶壽司",
+                hotel: "天成園 小田原駅 別館 (Tenseien Annex Odawara)",
+                location: "Odawara", lat: 35.2562, lon: 139.1553,
+                spots: [
+                    { id: 401, time: "08:30 - 09:45", title: "VERVE COFFEE ROASTERS 早餐", desc: "美式頂級精品咖啡與現烤華夫餅。" },
+                    { id: 402, time: "10:00 - 11:00", title: "報國寺 (竹之寺)", desc: "早晨體驗清幽竹林與品嚐抹茶。" },
+                    { id: 403, time: "11:15 - 12:15", title: "JR 移動至小田原 (Green Car)", desc: "加購綠色車廂搭至小田原站，行李寄放天成園別館。" },
+                    { id: 404, time: "12:30 - 14:00", title: "天史朗壽司 (Tenshiro Sushi) 午餐", desc: "小田原站西口品嚐相模灣現撈地魚手捏壽司。" },
+                    { id: 405, time: "14:15 - 15:45", title: "Minaka 小田原", desc: "14 樓足湯庭園看海避暑。" },
+                    { id: 406, time: "16:00 - 17:30", title: "小田原城址公園", desc: "參觀天守閣，感受戰國北條氏歷史。" },
+                    { id: 407, time: "18:00 - 19:30", title: "小田原おでん本店 晚餐", desc: "和室庭園內享用魚漿手作關東煮神店。" }
+                ]
+            },
+            {
+                day: 5, date: "7/27 (一)", title: "箱根取車、MFG山道熱血與湖畔法式晚餐",
+                hotel: "箱根蘆之湖皇家王子大飯店 (Hakone Prince Hotel)",
+                location: "Hakone", lat: 35.2323, lon: 139.1069,
+                spots: [
+                    { id: 501, time: "08:30 - 09:15", title: "星乃咖啡店 小田原店 早餐", desc: "日式喫茶店享用厚鬆餅與法式吐司。" },
+                    { id: 502, time: "10:00", title: "TOYOTA 租車取車 (小田原站新幹線口)", desc: "取車後將大行李放入後車廂。" },
+                    { id: 503, time: "10:30 - 13:00", title: "直吉 湯葉丼 午餐", desc: "箱根湯本老街品嚐砂鍋滾燙汲上豆腐皮丼。" },
+                    { id: 504, time: "13:15 - 15:00", title: "箱根 Turnpike & 大觀山 Sky Lounge", desc: "《MFGhost 燃油車鬥魂》山道聖地，遠眺富士山。" },
+                    { id: 505, time: "15:30", title: "箱根蘆之湖皇家王子大飯店 Check-in", desc: "辦理入住，湖畔靜謐小憩避暑。" },
+                    { id: 506, time: "17:30 - 19:30", title: "Le Trianon 法式餐廳 晚餐", desc: "坐落湖畔拱窗，享用奢華高階法式晚宴。" }
+                ]
+            },
+            {
+                day: 6, date: "7/28 (二)", title: "晨光鳥居、MFG賽道與夢幻藝術之森",
+                hotel: "箱根蘆之湖皇家王子大飯店 (Hakone Prince Hotel)",
+                location: "Hakone", lat: 35.2323, lon: 139.1069,
+                spots: [
+                    { id: 601, time: "06:30 - 08:00", title: "箱根神社・平和的鳥居", desc: "早鳥無人排隊打卡，水上鳥居湖面晨霧飄渺。" },
+                    { id: 602, time: "08:15 - 09:30", title: "飯店內享用精緻湖景早餐", desc: "悠閒品嚐皇家王子飯店早餐。" },
+                    { id: 603, time: "10:30 - 11:30", title: "蘆之湖 Skyline (三國峠)", desc: "MF Ghost 賽道巡禮，停靠三國峠合影巨大富士山。" },
+                    { id: 604, time: "11:45 - 13:00", title: "大涌谷展望餐廳 午餐", desc: "邊看火山地熱白煙邊吃黑咖哩飯與黑雞蛋。" },
+                    { id: 605, time: "13:15 - 15:30", title: "箱根玻璃之森美術館", desc: "展示威尼斯水晶玻璃，夏日光芒閃耀。" },
+                    { id: 606, time: "15:45 - 17:00", title: "箱根雕刻之森美術館", desc: "漫步綠茵公園、畢卡索館與彩繪玻璃交響高塔。" },
+                    { id: 607, time: "17:30 - 19:00", title: "初花蕎麥麵本店 晚餐", desc: "享用不加一滴水、全以山藥泥製作的貞女蕎麥麵。" }
+                ]
+            },
+            {
+                day: 7, date: "7/29 (三)", title: "提早還車、攜李直奔橫濱、桌球與神級燒鳥",
+                hotel: "橫濱灣東急飯店 (The Yokohama Bay Hotel Tokyu)",
+                location: "Yokohama", lat: 35.4437, lon: 139.6380,
+                spots: [
+                    { id: 701, time: "12:00", title: "小田原 TOYOTA 門市還車", desc: "自駕返回小田原辦理還車手續。" },
+                    { id: 702, time: "12:30 - 13:30", title: "JR 移動至橫濱 (Green Car)", desc: "搭 JR 東海道線至橫濱站，轉港未來線至港未來站。" },
+                    { id: 703, time: "14:00 - 14:30", title: "橫濱灣東急飯店 Check-in", desc: "直結 Queen's Square，平步青雲辦理入住。" },
+                    { id: 704, time: "15:30 - 17:00", title: "T.T. KOKUSAI Kamioka 國際桌球", desc: "前往上大岡站，桌球愛好者專業裝備採購巡禮。" },
+                    { id: 705, time: "17:30 - 19:30", title: "炭火燒鳥 まるざ (Maruza) 晚餐", desc: "上大岡站神級居酒屋，必點碳烤白肝。" }
+                ]
+            },
+            {
+                day: 8, date: "7/30 (四)", title: "高島屋美妝獵殺、潮牌血拼與平價藥妝掃貨",
+                hotel: "橫濱灣東急飯店 (The Yokohama Bay Hotel Tokyu)",
+                location: "Yokohama", lat: 35.4437, lon: 139.6380,
+                spots: [
+                    { id: 801, time: "08:30 - 09:30", title: "PAUL NEWoMan 橫濱店 早餐", desc: "橫濱站直結，享用頂級法式可頌與黑咖啡。" },
+                    { id: 802, time: "10:15 - 15:30", title: "橫濱高島屋 & NEWoMan / LUMINE", desc: "先領 5% 優惠卡，採購 Dior 077、SUQQU 唇釉、小倉山莊，潮牌 BEAMS/nanamica/始祖鳥。午餐：人形町今半壽喜燒。" },
+                    { id: 803, time: "16:00 - 17:00", title: "Yokohama Air Cabin 高空纜車", desc: "櫻木町站搭乘景觀纜車看港灣日落。" },
+                    { id: 804, time: "17:15 - 18:30", title: "勝烈庵 馬車道總本店 晚餐", desc: "橫濱近百年炸豬排老字號。" },
+                    { id: 805, time: "19:00 - 21:00", title: "唐吉訶德 & 大國藥妝 橫濱西口店", desc: "超大型店鋪大採購。19:00 後至高島屋 B1 食品館搶 30%-50% 折扣和牛與壽司！" }
+                ]
+            },
+            {
+                day: 9, date: "7/31 (五)", title: "手作杯麵、紅磚倉庫潮牌與中華街",
+                hotel: "橫濱灣東急飯店 (The Yokohama Bay Hotel Tokyu)",
+                location: "Yokohama", lat: 35.4437, lon: 139.6380,
+                spots: [
+                    { id: 901, time: "08:30 - 09:30", title: "Bills 橫濱紅磚倉庫店 早餐", desc: "享用世界第一的香蕉蜂蜜奶油 Ricotta 鬆餅。" },
+                    { id: 902, time: "10:30 - 12:30", title: "合味道杯麵博物館", desc: "預約體驗 DIY 親手繪製專屬泡麵。" },
+                    { id: 903, time: "12:45 - 15:00", title: "MARK IS 港未來 & 紅磚倉庫", desc: "Uniqlo、Urban Research Doors 與 Edwin 潮牌血拼。" },
+                    { id: 904, time: "15:15 - 16:30", title: "山下公園 & 冰川丸號", desc: "草地海風漫步，登入傳奇郵輪觀看船艙。" },
+                    { id: 905, time: "16:45 - 17:30", title: "橫濱海洋塔", desc: "俯瞰大棧橋與橫濱港美景。" },
+                    { id: 906, time: "17:45 - 19:30", title: "山東 本館 晚餐", desc: "中華街米其林必比登推薦，享用特製椰香水餃。" }
+                ]
+            },
+            {
+                day: 10, date: "8/1 (六)", title: "睡到自然醒、利木津專車直達機場",
+                hotel: "溫暖的家 🏠",
+                location: "Yokohama", lat: 35.4437, lon: 139.6380,
+                spots: [
+                    { id: 1001, time: "09:00 - 11:30", title: "飯店內享用最後港景早餐", desc: "優雅打包 29 吋與 27 吋行李。" },
+                    { id: 1002, time: "12:00 - 12:37", title: "飯店正門登上利木津巴士", desc: "橫濱灣東急飯店正門直達成田機場第一航廈，免拉行李！" },
+                    { id: 1003, time: "14:45", title: "抵達成田機場第一航廈 (T1)", desc: "順利抵達機場準備登機與補貨。" },
+                    { id: 1004, time: "15:00 - 19:30", title: "Fa-So-La 免稅店採買與四樓晚餐", desc: "補齊美妝伴手禮，享用日本行最後晚餐。" },
+                    { id: 1005, time: "20:20 - 23:20", title: "長榮航空 BR195 班機返台 (TPE T2)", desc: "登機搭乘長榮航空 BR195 順利返回桃園機場第二航廈 (T2) (座位：27K、27J)。", seat: "座位: 27K, 27J" }
+                ]
+            }
+        ];
+
+        // --- Credit Card Spending Max Caps (TWD) ---
+        const CC_CAPS = {
+            kumamoto: 8333,   // 8333 TWD max for 6% bonus
+            fubonJ: 33333,    // 33333 TWD max for 3% bonus
+            costco: 12000,    // 12000 TWD max for 4% bonus
+            jcb10w: 21000     // 100,000 JPY ≈ 21,000 TWD
+        };
+
+        // --- Coupon Sites Data ---
+        const couponList = [
+            {
+                name: "1. 樂吃購！日本",
+                tag: "綜合藥妝/百貨折價券",
+                desc: "提供日本各熱門連鎖藥妝店、百貨、家電量販店等最新折扣優惠券。",
+                url: "https://www.letsgojp.com/archives/382974/"
+            },
+            {
+                name: "2. Fun Time 旅遊比價",
+                tag: "日本折扣券懶人包",
+                desc: "熱門藥妝、家電、唐吉訶德免稅折價券全集合。",
+                url: "https://www.funtime.com.tw/blog/funtime/japan-coupon"
+            },
+            {
+                name: "3. 林氏璧 日本自助旅遊中毒者",
+                tag: "旅日神卡/獨家折價券",
+                desc: "日本旅遊專家精選獨家優惠券包，涵蓋藥妝、家電、百貨免稅再折價。",
+                url: "https://linshibi.com/?p=20443"
+            },
+            {
+                name: "4. 唐吉訶德 Don Quijote 官方優惠券",
+                tag: "Don Don Donki 專用",
+                desc: "唐吉訶德官方電子折價券，滿額除免稅 10% 外，再享高額加碼折扣！",
+                url: "https://japanportal.donki-global.com/coupon/cp001_zhtw.html"
+            },
+            {
+                name: "5. Alpen Group 運動用品折價券",
+                tag: "戶外/運動服飾專用",
+                desc: "日本大型運動用品連鎖 Alpen 免稅與加碼折價券圖檔。",
+                url: "https://www.funtime.com.tw/travelstore/coupon/2026Alpen.png?ftfrom=blog-68172-20"
+            },
+            {
+                name: "6. 大國藥妝 (Daikoku) 優惠券",
+                tag: "藥妝掃貨專用",
+                desc: "2026/07 大國藥妝專用折扣券圖檔（滿額享免稅+額外折扣）。",
+                url: "https://d1grca2t3zpuug.cloudfront.net/2026/07/daikokucoupon202607-855x1300.webp"
+            },
+            {
+                name: "7. 成田機場免稅店 (Fa-So-La) 優惠券",
+                tag: "機場免稅採購專用",
+                desc: "成田機場免稅店官方折價與線上預約優惠頁面。",
+                url: "https://duty-free-japan.jp/narita/ta/content/coupon2833-30.html"
+            }
+        ];
+
+        // --- Default Packing Checklist Data ---
+        const defaultPackingData = [
+            {
+                category: "📄 證件與重要卡片",
+                items: [
+                    { id: "p1", name: "護照正本 (確認有效期滿6個月以上)", checked: false },
+                    { id: "p2", name: "台灣駕照 + 日文譯本正本 (小田原租車必備)", checked: false },
+                    { id: "p3", name: "信用卡 (熊本熊卡/富邦J卡/Richart/Costco卡)", checked: false },
+                    { id: "p4", name: "日幣現金 & Suica / ICOCA 實體或手機交通卡", checked: false },
+                    { id: "p5", name: "長榮機票登機證與飯店訂房預約單 (桃園機場第二航廈 T2 報到)", checked: false },
+                    { id: "p6", name: "海外突發疾病/平安旅遊保險單據", checked: false }
+                ]
+            },
+            {
+                category: "🔌 3C 與電子產品",
+                items: [
+                    { id: "p7", name: "智慧型手機 & 多頭充電線", checked: false },
+                    { id: "p8", name: "行動電源 (隨身攜帶，禁止放入托運行李)", checked: false },
+                    { id: "p9", name: "日本 eSIM / 上網漫遊 SIM 卡", checked: false },
+                    { id: "p10", name: "車用手機支架 & 車充轉接頭 (自駕必備)", checked: false },
+                    { id: "p11", name: "相機 / 記憶卡 / 自拍腳架", checked: false }
+                ]
+            },
+            {
+                category: "☀️ 夏日防暑與隨身裝備",
+                items: [
+                    { id: "p12", name: "輕量抗 UV 晴雨兩用折疊傘", checked: false },
+                    { id: "p13", name: "手持 USB 小風扇 / 涼感濕紙巾", checked: false },
+                    { id: "p14", name: "高係數防曬乳 / 太陽眼鏡 / 遮陽帽", checked: false },
+                    { id: "p15", name: "隨身保溫水瓶 (隨時補充水分防中暑)", checked: false },
+                    { id: "p16", name: "大容量摺疊環保購物袋 (購物血拼用)", checked: false }
+                ]
+            },
+            {
+                category: "👕 服飾與換洗穿搭",
+                items: [
+                    { id: "p17", name: "輕便透氣短袖 / 上衣 (10天份)", checked: false },
+                    { id: "p18", name: "舒適短褲 / 輕便長褲 / 裙款", checked: false },
+                    { id: "p19", name: "薄抗 UV 防曬外套 (箱根山區/強冷氣房用)", checked: false },
+                    { id: "p20", name: "好走防滑運動鞋 / 涼鞋", checked: false },
+                    { id: "p21", name: "貼身內衣褲 & 襪子", checked: false },
+                    { id: "p22", name: "睡衣 / 飯店家居服", checked: false }
+                ]
+            },
+            {
+                category: "🧴 個人保養與隨身藥品",
+                items: [
+                    { id: "p23", name: "個人常備藥 (止痛/胃藥/感冒/暈車藥)", checked: false },
+                    { id: "p24", name: "洗面乳 / 卸妝油 / 基礎保養品", checked: false },
+                    { id: "p25", name: "牙刷牙膏 / 刮鬍刀 / 護唇膏", checked: false },
+                    { id: "p26", name: "休足時間 / 防蚊液 / 防水 OK 繃", checked: false },
+                    { id: "p27", name: "個人衛生用品 / 隨身面紙", checked: false }
+                ]
+            }
+        ];
+
+        // --- Global State ---
+        let currentTab = "day1"; // "day1" ~ "day10", "cards", "coupons", "packing", "ledger"
+        let itineraryData = [];
+        let packingData = [];
+        const JPY_RATE = 0.21;
+
+        // --- LocalStorage Helpers ---
+        function loadItineraryFromStorage() {
+            const stored = localStorage.getItem("custom_japan_itinerary");
+            if (stored) {
+                try {
+                    itineraryData = JSON.parse(stored);
+                } catch(e) {
+                    itineraryData = JSON.parse(JSON.stringify(defaultItineraryData));
+                }
+            } else {
+                itineraryData = JSON.parse(JSON.stringify(defaultItineraryData));
+            }
+        }
+
+        function saveItineraryToStorage() {
+            localStorage.setItem("custom_japan_itinerary", JSON.stringify(itineraryData));
+        }
+
+        function loadPackingFromStorage() {
+            const stored = localStorage.getItem("packing_checklist_v1");
+            if (stored) {
+                try {
+                    packingData = JSON.parse(stored);
+                } catch(e) {
+                    packingData = JSON.parse(JSON.stringify(defaultPackingData));
+                }
+            } else {
+                packingData = JSON.parse(JSON.stringify(defaultPackingData));
+            }
+        }
+
+        function savePackingToStorage() {
+            localStorage.setItem("packing_checklist_v1", JSON.stringify(packingData));
+        }
+
+        function resetDefaultData() {
+            if (confirm("確定要把行程與行李清單恢復成最原始的預設設定嗎？")) {
+                itineraryData = JSON.parse(JSON.stringify(defaultItineraryData));
+                packingData = JSON.parse(JSON.stringify(defaultPackingData));
+                saveItineraryToStorage();
+                savePackingToStorage();
+                switchTab(currentTab);
+            }
+        }
+
+        // --- Card Spend Storage Helpers ---
+        function getCardSpendStorage() {
+            return JSON.parse(localStorage.getItem("card_spends_v2") || "{}");
+        }
+
+        function addCardSpend(cardKey) {
+            const amountInput = document.getElementById(`cc_input_${cardKey}`);
+            const currSelect = document.getElementById(`cc_curr_${cardKey}`);
+            const payerSelect = document.getElementById(`cc_payer_${cardKey}`);
+
+            const amount = parseFloat(amountInput.value);
+            const curr = currSelect.value;
+            const payer = payerSelect.value;
+
+            if (isNaN(amount) || amount <= 0) {
+                alert("請輸入正確的金額唷！");
+                return;
+            }
+
+            const twdVal = curr === "JPY" ? Math.round(amount * JPY_RATE) : Math.round(amount);
+
+            const storage = getCardSpendStorage();
+            if (!storage[cardKey]) storage[cardKey] = [];
+
+            storage[cardKey].push({ id: Date.now(), amount, curr, twdVal, payer });
+            localStorage.setItem("card_spends_v2", JSON.stringify(storage));
+
+            amountInput.value = "";
+            renderCreditCardPerks();
+        }
+
+        function deleteCardSpend(cardKey, id) {
+            const storage = getCardSpendStorage();
+            if (storage[cardKey]) {
+                storage[cardKey] = storage[cardKey].filter(item => item.id !== id);
+                localStorage.setItem("card_spends_v2", JSON.stringify(storage));
+            }
+            renderCreditCardPerks();
+        }
+
+        // --- Initialize App ---
+        document.addEventListener("DOMContentLoaded", () => {
+            loadItineraryFromStorage();
+            loadPackingFromStorage();
+            renderNavTabs();
+            switchTab("day1");
+            loadExpenses();
+        });
+
+        // --- Render Top Navigation Tabs (Day 1 - Day 10 First) ---
+        function renderNavTabs() {
+            const nav = document.getElementById("dayNav");
+            let html = "";
+
+            // 1. Day 1 to Day 10 Tabs First
+            itineraryData.forEach(d => {
+                const tabKey = `day${d.day}`;
+                html += `
+                    <button class="day-btn ${currentTab === tabKey ? 'active' : ''}" onclick="switchTab('${tabKey}')">
+                        Day ${d.day}
+                    </button>
+                `;
+            });
+
+            // 2. Auxiliary Feature Tabs After
+            html += `
+                <button class="day-btn card-tab ${currentTab === 'cards' ? 'active' : ''}" onclick="switchTab('cards')">
+                    💳 信用卡優惠
+                </button>
+                <button class="day-btn coupon-tab ${currentTab === 'coupons' ? 'active' : ''}" onclick="switchTab('coupons')">
+                    🏷️ 優惠券
+                </button>
+                <button class="day-btn packing-tab ${currentTab === 'packing' ? 'active' : ''}" onclick="switchTab('packing')">
+                    🧳 行李清單
+                </button>
+                <button class="day-btn ledger-tab ${currentTab === 'ledger' ? 'active' : ''}" onclick="switchTab('ledger')">
+                    📊 記帳
+                </button>
+            `;
+
+            nav.innerHTML = html;
+        }
+
+        // --- Switch Tab Handler ---
+        function switchTab(tabKey) {
+            currentTab = tabKey;
+            renderNavTabs();
+
+            const infoCard = document.getElementById("infoCard");
+            const expenseSection = document.getElementById("expenseSection");
+            const resetBox = document.getElementById("resetBox");
+
+            if (tabKey === "cards") {
+                infoCard.style.display = "none";
+                expenseSection.style.display = "none";
+                resetBox.style.display = "none";
+                renderCreditCardPerks();
+            } else if (tabKey === "coupons") {
+                infoCard.style.display = "none";
+                expenseSection.style.display = "none";
+                resetBox.style.display = "none";
+                renderCouponsView();
+            } else if (tabKey === "packing") {
+                infoCard.style.display = "none";
+                expenseSection.style.display = "none";
+                resetBox.style.display = "block";
+                renderPackingView();
+            } else if (tabKey === "ledger") {
+                infoCard.style.display = "none";
+                expenseSection.style.display = "none";
+                resetBox.style.display = "none";
+                renderLedgerView();
+            } else {
+                infoCard.style.display = "block";
+                expenseSection.style.display = "block";
+                resetBox.style.display = "block";
+
+                const dayNum = parseInt(tabKey.replace("day", ""));
+                renderDayItinerary(dayNum);
+                renderExpenses();
+            }
+        }
+
+        // --- Render Itinerary Day View ---
+        function renderDayItinerary(dayNum) {
+            const dayData = itineraryData.find(d => d.day === dayNum);
+            if (!dayData) return;
+
+            document.getElementById("hotelBox").innerHTML = `<span>🏨 住宿：${dayData.hotel}</span>`;
+            fetchWeather(dayData.lat, dayData.lon);
+
+            let html = `
+                <div class="section-header">
+                    <div class="section-title">📌 Day ${dayData.day} 行程時間明細</div>
+                    <button class="btn-add-spot" onclick="openAddSpotModal()">
+                        ➕ 新增行程
+                    </button>
+                </div>
+            `;
+
+            if (dayData.spots.length === 0) {
+                html += `<div style="text-align:center; padding:30px; color:#aaa; font-size:0.85rem;">目前沒有行程，點選上方「新增行程」加入地點吧！</div>`;
+            } else {
+                dayData.spots.forEach((s) => {
+                    html += `
+                        <div class="timeline-item">
+                            <div class="spot-header">
+                                <div>
+                                    <span class="time-badge">⏰ ${s.time}</span>
+                                    ${s.seat ? `<span class="seat-tag">✈️ ${s.seat}</span>` : ''}
+                                </div>
+                                <button class="btn-del-spot" onclick="deleteSpot(${dayData.day}, ${s.id})">🗑️ 刪除</button>
+                            </div>
+                            <div class="spot-title">${s.title}</div>
+                            <div class="spot-desc">${s.desc}</div>
+                            <div class="spot-actions">
+                                <a class="map-btn" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(s.title)}" target="_blank">
+                                    🗺️ Google 地圖導航
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+
+            document.getElementById("contentArea").innerHTML = html;
+        }
+
+        // --- Delete Spot Handler ---
+        function deleteSpot(dayNum, spotId) {
+            if (confirm("確定要刪除這個行程地點嗎？")) {
+                const dayObj = itineraryData.find(d => d.day === dayNum);
+                if (dayObj) {
+                    dayObj.spots = dayObj.spots.filter(s => s.id !== spotId);
+                    saveItineraryToStorage();
+                    renderDayItinerary(dayNum);
+                }
+            }
+        }
+
+        // --- Add New Spot Modal Handlers ---
+        function openAddSpotModal() {
+            document.getElementById("newSpotTime").value = "";
+            document.getElementById("newSpotTitle").value = "";
+            document.getElementById("newSpotDesc").value = "";
+            document.getElementById("addSpotModal").classList.add("active");
+        }
+
+        function closeAddSpotModal() {
+            document.getElementById("addSpotModal").classList.remove("active");
+        }
+
+        function submitNewSpot() {
+            const time = document.getElementById("newSpotTime").value.trim();
+            const title = document.getElementById("newSpotTitle").value.trim();
+            const desc = document.getElementById("newSpotDesc").value.trim();
+
+            if (!time || !title) {
+                alert("請填寫時間與地點名稱唷！");
+                return;
+            }
+
+            const dayNum = parseInt(currentTab.replace("day", ""));
+            const dayObj = itineraryData.find(d => d.day === dayNum);
+
+            if (dayObj) {
+                const newSpot = {
+                    id: Date.now(),
+                    time: time,
+                    title: title,
+                    desc: desc || "自訂新增行程"
+                };
+                dayObj.spots.push(newSpot);
+                saveItineraryToStorage();
+                closeAddSpotModal();
+                renderDayItinerary(dayNum);
+            }
+        }
+
+        // --- Weather API Integration ---
+        async function fetchWeather(lat, lon) {
+            const weatherEl = document.getElementById("weatherInfo");
+            weatherEl.innerHTML = "🌤️ 讀取中...";
+            try {
+                const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`);
+                const data = await res.json();
+                const temp = Math.round(data.current_weather.temperature);
+                const code = data.current_weather.weathercode;
+                weatherEl.innerHTML = `${getWeatherIcon(code)} ${temp}°C`;
+            } catch (e) {
+                weatherEl.innerHTML = "☀️ 28°C ~ 33°C (夏日清爽)";
+            }
+        }
+
+        function getWeatherIcon(code) {
+            if (code === 0) return "☀️ 晴朗";
+            if (code <= 3) return "⛅ 多雲";
+            if (code <= 65) return "🌧️ 局部陣雨";
+            return "🌤️ 溫暖良好";
+        }
+
+        // --- Render Credit Card Perks View ---
+        function renderCreditCardPerks() {
+            const storage = getCardSpendStorage();
+
+            const renderCardInputs = (cardKey, maxCap, isJcb = false) => {
+                const items = storage[cardKey] || [];
+                const totalTwd = items.reduce((sum, item) => sum + item.twdVal, 0);
+                const pct = Math.min(100, Math.round((totalTwd / maxCap) * 100));
+                const remainTwd = Math.max(0, maxCap - totalTwd);
+
+                return `
+                    <div class="cc-tracker-box">
+                        <div class="cc-input-row">
+                            <label>➕ 新增這張卡的消費記帳：</label>
+                            <div class="cc-input-inputs">
+                                <input type="number" id="cc_input_${cardKey}" placeholder="金額" style="flex:1;">
+                                <select id="cc_curr_${cardKey}">
+                                    <option value="JPY">日幣 JPY</option>
+                                    <option value="TWD">台幣 TWD</option>
+                                </select>
+                                <select id="cc_payer_${cardKey}">
+                                    <option value="G">刷卡: G</option>
+                                    <option value="J">刷卡: J</option>
+                                </select>
+                                <button class="add-btn" style="padding:4px 8px; font-size:0.75rem;" onclick="addCardSpend('${cardKey}')">記錄</button>
+                            </div>
+                        </div>
+
+                        ${items.length > 0 ? `
+                            <ul style="list-style:none; margin:8px 0; border-top:1px dashed #e2e8f0; padding-top:6px;">
+                                ${items.map(item => `
+                                    <li style="display:flex; justify-content:space-between; align-items:center; font-size:0.75rem; padding:3px 0;">
+                                        <span>
+                                            <span class="payer-badge ${item.payer.toLowerCase()}">${item.payer}</span>
+                                            ${item.curr} ${item.amount.toLocaleString()} ➔ <strong>NT$ ${item.twdVal.toLocaleString()}</strong>
+                                        </span>
+                                        <button class="del-btn" onclick="deleteCardSpend('${cardKey}', ${item.id})">✕</button>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        ` : ''}
+
+                        <div class="progress-bar-bg" style="margin-top:6px;">
+                            <div class="progress-bar-fill ${pct >= 100 ? 'maxed' : ''}" style="width:${pct}%;"></div>
+                        </div>
+                        <div class="cc-status-text">
+                            <span>已刷累計: NT$ ${totalTwd.toLocaleString()} / ${maxCap.toLocaleString()}</span>
+                            <span>${remainTwd === 0 ? '⚠️ 已到頂' : `還可刷 NT$ ${remainTwd.toLocaleString()}`}</span>
+                        </div>
+                        ${pct >= 100 ? `
+                            <div class="cc-switch-alert" style="display:block;">
+                                ⚠️ 該卡加碼回饋已達上限 NT$ ${maxCap.toLocaleString()}！建議切換至台新玩旅刷 (3.3%無上限) 或富邦 J 卡。
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            };
+
+            const html = `
+                <div class="section-title" style="margin-bottom:12px;">💳 2026 7-8月 日本刷卡消費攻略與刷卡記帳</div>
+                <div class="card-perks-container">
+                    
+                    <!-- 1. 玉山 熊本熊卡 -->
+                    <div class="cc-card">
+                        <div class="cc-header">
+                            <span class="cc-title">🐻 玉山 熊本熊卡</span>
+                            <span class="cc-tag">特店加碼最高7%</span>
+                        </div>
+                        <div class="cc-rate">一般1%無上限 + 指定特店加碼6%</div>
+                        <ul class="cc-details">
+                            <li><strong>基本回饋：</strong>日本一般消費 1% 回饋無上限。</li>
+                            <li><strong>指定特店加碼：</strong>1% + 6% 現金回饋，每期加碼上限 500 元，<strong>刷卡達 NT$ 8,333 到頂</strong>。</li>
+                            <li><strong>指定特店清單：</strong>交通卡(Suica/PASMO)、租車、JR鐵路、無印良品、松本清、唐吉軻德、大國藥妝、BicCamera、UNIQLO、GU、Montbell、Alpen。</li>
+                        </ul>
+                        ${renderCardInputs('kumamoto', CC_CAPS.kumamoto)}
+                    </div>
+
+                    <!-- 2. 富邦 J 卡 -->
+                    <div class="cc-card" style="border-color:#ffcad4;">
+                        <div class="cc-header">
+                            <span class="cc-title">🌸 富邦 J 信用卡</span>
+                            <span class="cc-tag">登錄最高6%</span>
+                        </div>
+                        <div class="cc-rate">基本3%無上限 + 登錄加碼3%</div>
+                        <ul class="cc-details">
+                            <li><strong>基本回饋：</strong>日本實體消費 3% 回饋無上限。</li>
+                            <li><strong>登錄加碼：</strong>每戶每季登錄活動額外加碼 3% (上限 1,000 元)，<strong>刷卡達 NT$ 33,333 到頂</strong>。</li>
+                        </ul>
+                        ${renderCardInputs('fubonJ', CC_CAPS.fubonJ)}
+                    </div>
+
+                    <!-- 3. 富邦 Costco 聯名卡 -->
+                    <div class="cc-card" style="border-color:#90e0ef;">
+                        <div class="cc-header">
+                            <span class="cc-title">🛒 富邦 Costco 聯名卡</span>
+                            <span class="cc-tag">國外實體登錄5%</span>
+                        </div>
+                        <div class="cc-rate">原本1% + 實體加碼4%</div>
+                        <ul class="cc-details">
+                            <li><strong>基本回饋：</strong>1% 多利金回饋。</li>
+                            <li><strong>已登錄實體加碼：</strong>國外實體刷卡加碼 4% (上限 600 元)，<strong>刷卡達 NT$ 12,000 到頂</strong>。</li>
+                        </ul>
+                        ${renderCardInputs('costco', CC_CAPS.costco)}
+                    </div>
+
+                    <!-- 4. 台新 Richart 卡 "玩旅刷" -->
+                    <div class="cc-card" style="border-color:#c77dff;">
+                        <div class="cc-header">
+                            <span class="cc-title">✈️ 台新 Richart 卡 (玩旅刷)</span>
+                            <span class="cc-tag">高額首選無上限</span>
+                        </div>
+                        <div class="cc-rate">海外實體 3.3% 無上限 (免登錄)</div>
+                        <ul class="cc-details">
+                            <li><strong>海外實體消費：</strong>享 3.3% 回饋無上限，不需要繁瑣登錄活動。</li>
+                            <li><strong>使用建議：</strong>當其他卡片加碼額度刷滿（到頂）時，接力使用這張卡刷高單價精品與大額消費最劃算！</li>
+                        </ul>
+                    </div>
+
+                    <!-- 5. JCB 卡加碼活動 (登記熊本熊卡) -->
+                    <div class="cc-card" style="border-color:#b5e2fa;">
+                        <div class="cc-header">
+                            <span class="cc-title">🇯🇵 JCB 組織專屬加碼活動</span>
+                            <span class="cc-tag">綁定熊本熊卡優惠</span>
+                        </div>
+                        <div class="cc-rate">滿額拿 1萬日圓 / 大國藥妝 30%</div>
+                        <ul class="cc-details">
+                            <li><strong>活動 1：</strong>日本實體累積消費滿 100,000 日圓，回饋 10,000 日圓。</li>
+                            <li><strong>活動 2：</strong>【大國藥妝】單筆消費滿 20,000 日幣，享有 30% 超高額回饋！</li>
+                        </ul>
+                        ${renderCardInputs('jcb10w', CC_CAPS.jcb10w, true)}
+                    </div>
+
+                </div>
+            `;
+            document.getElementById("contentArea").innerHTML = html;
+        }
+
+        // --- Render Coupons View ---
+        function renderCouponsView() {
+            let html = `
+                <div class="section-title" style="margin-bottom:12px;">🏷️ 日本購物與藥妝折價券專區</div>
+                <div class="coupon-container">
+                    ${couponList.map(c => `
+                        <div class="coupon-card">
+                            <div class="coupon-card-header">
+                                <div class="coupon-shop-name">🛍️ ${c.name}</div>
+                                <span class="coupon-badge">${c.tag}</span>
+                            </div>
+                            <div class="coupon-desc">${c.desc}</div>
+                            <a class="coupon-link-btn" href="${c.url}" target="_blank">
+                                🔗 開啟優惠券網頁 / 圖檔
+                            </a>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            document.getElementById("contentArea").innerHTML = html;
+        }
+
+        // --- Render Packing List View ---
+        function renderPackingView() {
+            let totalItems = 0;
+            let checkedItems = 0;
+
+            packingData.forEach(cat => {
+                cat.items.forEach(item => {
+                    totalItems++;
+                    if (item.checked) checkedItems++;
+                });
+            });
+
+            const pct = totalItems > 0 ? Math.round((checkedItems / totalItems) * 100) : 0;
+
+            let html = `
+                <div class="packing-container">
+                    <!-- Progress Card -->
+                    <div class="packing-progress-card">
+                        <div class="packing-progress-title">
+                            <span>🧳 日本夏日之旅 打包完成度</span>
+                            <span style="color:#8b5cf6;">${pct}%</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" style="width:${pct}%; background:#8b5cf6;"></div>
+                        </div>
+                        <div style="font-size:0.75rem; color:#64748b; text-align:right; font-weight:700; margin-top:4px;">
+                            已完成 ${checkedItems} / ${totalItems} 項目
+                        </div>
+                    </div>
+
+                    <!-- Category Cards -->
+                    ${packingData.map((cat, catIdx) => `
+                        <div class="packing-cat-card">
+                            <div class="packing-cat-title">
+                                <span>${cat.category}</span>
+                                <button class="btn-add-packing-item" onclick="openAddPackingModal(${catIdx})">
+                                    ➕ 新增
+                                </button>
+                            </div>
+                            <ul class="packing-item-list">
+                                ${cat.items.map(item => `
+                                    <li class="packing-item">
+                                        <div class="packing-item-left" onclick="togglePackingItem(${catIdx}, '${item.id}')">
+                                            <input type="checkbox" ${item.checked ? 'checked' : ''} onclick="event.stopPropagation(); togglePackingItem(${catIdx}, '${item.id}')">
+                                            <span class="packing-item-text ${item.checked ? 'checked' : ''}">${item.name}</span>
+                                        </div>
+                                        <button class="del-btn" onclick="deletePackingItem(${catIdx}, '${item.id}')">✕</button>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+
+            document.getElementById("contentArea").innerHTML = html;
+        }
+
+        function togglePackingItem(catIdx, itemId) {
+            const item = packingData[catIdx].items.find(i => i.id === itemId);
+            if (item) {
+                item.checked = !item.checked;
+                savePackingToStorage();
+                renderPackingView();
+            }
+        }
+
+        function deletePackingItem(catIdx, itemId) {
+            packingData[catIdx].items = packingData[catIdx].items.filter(i => i.id !== itemId);
+            savePackingToStorage();
+            renderPackingView();
+        }
+
+        function openAddPackingModal(catIdx) {
+            document.getElementById("packingCatIndex").value = catIdx;
+            document.getElementById("newPackingName").value = "";
+            document.getElementById("addPackingModal").classList.add("active");
+        }
+
+        function closeAddPackingModal() {
+            document.getElementById("addPackingModal").classList.remove("active");
+        }
+
+        function submitNewPackingItem() {
+            const catIdx = parseInt(document.getElementById("packingCatIndex").value);
+            const name = document.getElementById("newPackingName").value.trim();
+
+            if (!name) {
+                alert("請填寫物品名稱唷！");
+                return;
+            }
+
+            if (packingData[catIdx]) {
+                packingData[catIdx].items.push({
+                    id: "p_" + Date.now(),
+                    name: name,
+                    checked: false
+                });
+                savePackingToStorage();
+                closeAddPackingModal();
+                renderPackingView();
+            }
+        }
+
+        // --- Render Full Ledger View & CSV Export ---
+        function renderLedgerView() {
+            const storage = getExpenseStorage();
+            let totalSpentTwd = 0;
+            let gTotalTwd = 0;
+            let jTotalTwd = 0;
+            let rowsHtml = "";
+
+            itineraryData.forEach(d => {
+                const dailyItems = storage[d.day] || [];
+                dailyItems.forEach(item => {
+                    const payer = item.payer || "G";
+                    totalSpentTwd += item.twdVal;
+                    if (payer === "G") gTotalTwd += item.twdVal;
+                    else jTotalTwd += item.twdVal;
+
+                    rowsHtml += `
+                        <tr>
+                            <td>Day ${d.day} (${d.date})</td>
+                            <td><strong>${item.name}</strong></td>
+                            <td><span class="payer-badge ${payer.toLowerCase()}">${payer}</span></td>
+                            <td>${item.curr} ${item.amount.toLocaleString()}</td>
+                            <td style="color:#0284c7; font-weight:700;">NT$ ${item.twdVal.toLocaleString()}</td>
+                            <td><button class="del-btn" onclick="deleteExpenseFromLedger(${d.day}, ${item.id})">✕</button></td>
+                        </tr>
+                    `;
+                });
+            });
+
+            const html = `
+                <div class="section-header">
+                    <div class="section-title">📊 10 天旅遊消費記帳總表</div>
+                    <button class="btn-export-csv" onclick="exportExpensesCSV()">
+                        📥 匯出 CSV
+                    </button>
+                </div>
+
+                <div class="ledger-summary-cards">
+                    <div class="ledger-stat-card">
+                        <div class="ledger-stat-title">總消費 (TWD)</div>
+                        <div class="ledger-stat-val" style="color:#d90429;">NT$ ${totalSpentTwd.toLocaleString()}</div>
+                    </div>
+                    <div class="ledger-stat-card">
+                        <div class="ledger-stat-title">G 支付總計</div>
+                        <div class="ledger-stat-val" style="color:#2b6cb0;">NT$ ${gTotalTwd.toLocaleString()}</div>
+                    </div>
+                    <div class="ledger-stat-card">
+                        <div class="ledger-stat-title">J 支付總計</div>
+                        <div class="ledger-stat-val" style="color:#c77dff;">NT$ ${jTotalTwd.toLocaleString()}</div>
+                    </div>
+                </div>
+
+                <div class="ledger-table-box">
+                    ${rowsHtml ? `
+                        <table class="ledger-table">
+                            <thead>
+                                <tr>
+                                    <th>日期</th>
+                                    <th>項目</th>
+                                    <th>付費人</th>
+                                    <th>原金額</th>
+                                    <th>台幣折算</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${rowsHtml}
+                            </tbody>
+                        </table>
+                    ` : `<div style="text-align:center; padding:30px; color:#aaa; font-size:0.85rem;">目前尚未新增任何每日記帳資料唷！</div>`}
+                </div>
+            `;
+
+            document.getElementById("contentArea").innerHTML = html;
+        }
+
+        function deleteExpenseFromLedger(dayNum, id) {
+            deleteExpense(id, dayNum);
+            renderLedgerView();
+        }
+
+        function exportExpensesCSV() {
+            const storage = getExpenseStorage();
+            let csvContent = "\uFEFF"; // UTF-8 BOM for Excel Traditional Chinese
+            csvContent += "日期天數,項目名稱,付費人,原始金額,幣別,台幣金額(TWD)\n";
+
+            let count = 0;
+            itineraryData.forEach(d => {
+                const dailyItems = storage[d.day] || [];
+                dailyItems.forEach(item => {
+                    const dayLabel = `Day ${d.day} (${d.date})`;
+                    const name = `"${item.name.replace(/"/g, '""')}"`;
+                    const payer = item.payer || "G";
+                    const origAmount = item.amount;
+                    const curr = item.curr;
+                    const twd = item.twdVal;
+                    csvContent += `${dayLabel},${name},${payer},${origAmount},${curr},${twd}\n`;
+                    count++;
+                });
+            });
+
+            if (count === 0) {
+                alert("目前沒有任何記帳資料可匯出唷！");
+                return;
+            }
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.setAttribute("href", url);
+            link.setAttribute("download", `2026夏_東京旅遊記帳本_${new Date().toISOString().slice(0,10)}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // --- Expense Accounting Functions ---
+        function getExpenseStorage() {
+            return JSON.parse(localStorage.getItem("trip_expenses_v2") || "{}");
+        }
+
+        function saveExpenseStorage(data) {
+            localStorage.setItem("trip_expenses_v2", JSON.stringify(data));
+        }
+
+        function getCurrentDayNumber() {
+            if (currentTab.startsWith("day")) {
+                return parseInt(currentTab.replace("day", ""));
+            }
+            return 1;
+        }
+
+        function addExpense() {
+            const name = document.getElementById("expName").value.trim();
+            const amount = parseFloat(document.getElementById("expAmount").value);
+            const curr = document.getElementById("expCurr").value;
+            const payer = document.getElementById("expPayer").value;
+
+            if (!name || isNaN(amount) || amount <= 0) {
+                alert("請填寫正確的花費項目與金額唷！");
+                return;
+            }
+
+            const dayNum = getCurrentDayNumber();
+            const storage = getExpenseStorage();
+            if (!storage[dayNum]) storage[dayNum] = [];
+
+            const twdVal = curr === "JPY" ? Math.round(amount * JPY_RATE) : Math.round(amount);
+
+            storage[dayNum].push({ id: Date.now(), name, amount, curr, twdVal, payer });
+            saveExpenseStorage(storage);
+
+            document.getElementById("expName").value = "";
+            document.getElementById("expAmount").value = "";
+
+            renderExpenses();
+        }
+
+        function deleteExpense(id, targetDay) {
+            const dayNum = targetDay || getCurrentDayNumber();
+            const storage = getExpenseStorage();
+            if (storage[dayNum]) {
+                storage[dayNum] = storage[dayNum].filter(item => item.id !== id);
+                saveExpenseStorage(storage);
+            }
+            if (currentTab === 'ledger') renderLedgerView();
+            else renderExpenses();
+        }
+
+        function renderExpenses() {
+            const dayNum = getCurrentDayNumber();
+            const storage = getExpenseStorage();
+            const listEl = document.getElementById("expenseList");
+            const dailyItems = storage[dayNum] || [];
+
+            listEl.innerHTML = dailyItems.map(item => `
+                <li class="expense-item">
+                    <span>
+                        <span class="payer-badge ${(item.payer || 'g').toLowerCase()}">${item.payer || 'G'}</span>
+                        ${item.name} (${item.curr} ${item.amount.toLocaleString()})
+                    </span>
+                    <div>
+                        <strong style="color:#2b6cb0;">NT$ ${item.twdVal.toLocaleString()}</strong>
+                        <button class="del-btn" onclick="deleteExpense(${item.id})">✕</button>
+                    </div>
+                </li>
+            `).join('');
+
+            const dailyTotal = dailyItems.reduce((sum, item) => sum + item.twdVal, 0);
+            document.getElementById("dailyTotal").innerText = `NT$ ${dailyTotal.toLocaleString()}`;
+
+            let grandTotal = 0;
+            Object.values(storage).forEach(dayList => {
+                dayList.forEach(item => grandTotal += item.twdVal);
+            });
+            document.getElementById("grandTotal").innerText = `NT$ ${grandTotal.toLocaleString()}`;
+        }
+
+        function loadExpenses() {
+            renderExpenses();
+        }
+    </script>
+</body>
+</html>
